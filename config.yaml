@@ -1,0 +1,48 @@
+# ---------------------------------------------------------------------------
+# AI Newsletter configuration. Everything here is user-editable.
+# See README.md for a walkthrough of each section.
+# ---------------------------------------------------------------------------
+
+# RSS/Atom feeds that are always parsed. Best signal-to-noise source.
+pinned_feeds:
+  - https://techcrunch.com/category/artificial-intelligence/feed/
+  - https://huggingface.co/blog/feed.xml
+  - https://aws.amazon.com/blogs/machine-learning/feed/
+  - https://rss.arxiv.org/rss/cs.LG
+
+# Sites without a usable RSS feed. The scout fetches each page, collects the
+# same-domain links, and asks the LLM which ones are individual articles.
+pinned_pages:
+  - https://openai.com/news
+  - https://www.anthropic.com/news
+  - https://blog.google/technology/ai/
+
+# Self-directed discovery via DuckDuckGo (no API key).
+auto_discovery:
+  enabled: true
+  search_queries:
+    - "AI news this week"
+    - "new open source LLM release"
+    - "AI agents announcement"
+  followup_queries: 2               # extra LLM-generated queries
+  max_results_per_query: 8
+  max_discovered_articles: 10
+  blocklist: [pinterest.com, quora.com, reddit.com, medium.com]
+
+# Issue-level knobs.
+issue:
+  lookback_days: 7
+  max_articles: 12
+  # Cap the candidate pool BEFORE scoring so a run makes a bounded number of
+  # LLM calls (busy feeds like arXiv can return hundreds of entries). Pinned
+  # sources are kept first, then discovered ones fill the remainder.
+  max_candidates_to_score: 60
+  categories: [Research, Product Launch, Industry, Tools, Policy]
+  tone: "professional, factual, no hype"
+
+# Ollama models. Both default to the same worker model; give the editor a
+# larger model if you have the RAM for it.
+models:
+  worker: qwen2.5:7b-instruct
+  editor: qwen2.5:7b-instruct
+  num_ctx: 8192

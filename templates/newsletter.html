@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="x-apple-disable-message-reformatting">
+<title>{{ issue_title }}</title>
+</head>
+{#
+  Email-safe design. Constraints honoured:
+  - single-column table layout, max-width 620px
+  - ALL styles inline (no <style> block, no classes relied upon for layout)
+  - no JavaScript, no external images
+  Palette (deliberate, 3 colours): ink #14142b, paper #f4f4ef, signal-lime #b8f24a.
+  Type pairing: Georgia (serif) for editorial text + a monospace stack for
+  labels/kickers. This is intentionally NOT the cream+terracotta cliche.
+#}
+<body style="margin:0; padding:0; background-color:#e6e6df;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#e6e6df;">
+  <tr>
+    <td align="center" style="padding:24px 12px;">
+
+      <table role="presentation" width="620" cellpadding="0" cellspacing="0" border="0" style="width:620px; max-width:620px; background-color:#f4f4ef;">
+
+        <!-- Masthead -->
+        <tr>
+          <td style="background-color:#14142b; padding:28px 32px;">
+            <div style="font-family:'Courier New',Courier,monospace; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#b8f24a; margin-bottom:10px;">
+              Agentic AI Weekly &nbsp;&bull;&nbsp; {{ date_str }}
+            </div>
+            <div style="font-family:Georgia,'Times New Roman',serif; font-size:30px; line-height:1.15; font-weight:bold; color:#f4f4ef;">
+              {{ issue_title }}
+            </div>
+          </td>
+        </tr>
+        <!-- lime rule -->
+        <tr><td style="height:5px; background-color:#b8f24a; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+        <!-- Intro -->
+        <tr>
+          <td style="padding:26px 32px 6px 32px;">
+            <p style="margin:0; font-family:Georgia,'Times New Roman',serif; font-size:16px; line-height:1.6; color:#2a2a3a;">
+              {{ intro }}
+            </p>
+          </td>
+        </tr>
+
+        {% if top_story %}
+        <!-- Top Story (visually distinct block) -->
+        <tr>
+          <td style="padding:20px 32px 8px 32px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#14142b;">
+              <tr>
+                <td style="padding:22px 24px;">
+                  <div style="font-family:'Courier New',Courier,monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#b8f24a; margin-bottom:8px;">
+                    &#9733; Top Story &nbsp;&bull;&nbsp; {{ top_story.source }}
+                  </div>
+                  <a href="{{ top_story.url }}" style="font-family:Georgia,'Times New Roman',serif; font-size:21px; line-height:1.25; font-weight:bold; color:#f4f4ef; text-decoration:none;">
+                    {{ top_story.title }}
+                  </a>
+                  {% if top_story.image_url %}
+                  <a href="{{ top_story.url }}" style="text-decoration:none;">
+                    <img src="{{ top_story.image_url }}" alt="{{ top_story.title }}" width="524" style="display:block; width:100%; max-width:524px; height:auto; margin:14px 0 0 0; border:0; outline:none;">
+                  </a>
+                  {% endif %}
+                  <p style="margin:12px 0 0 0; font-family:Georgia,'Times New Roman',serif; font-size:15px; line-height:1.6; color:#d6d6e0;">
+                    {{ top_story.summary }}
+                  </p>
+                  <a href="{{ top_story.url }}" style="display:inline-block; margin-top:14px; font-family:'Courier New',Courier,monospace; font-size:12px; letter-spacing:1px; color:#14142b; background-color:#b8f24a; padding:8px 14px; text-decoration:none;">
+                    READ SOURCE &rarr;
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        {% endif %}
+
+        <!-- Stories grouped by category -->
+        {% for category, items in grouped %}
+        <tr>
+          <td style="padding:22px 32px 0 32px;">
+            <div style="font-family:'Courier New',Courier,monospace; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#14142b; border-bottom:2px solid #14142b; padding-bottom:6px;">
+              {{ category }}
+            </div>
+          </td>
+        </tr>
+        {% for item in items %}
+        <tr>
+          <td style="padding:16px 32px 0 32px;">
+            <div style="font-family:'Courier New',Courier,monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#6a6a80; margin-bottom:4px;">
+              {{ item.source }}
+            </div>
+            <a href="{{ item.url }}" style="font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.3; font-weight:bold; color:#14142b; text-decoration:none;">
+              {{ item.title }}
+            </a>
+            {% if item.image_url %}
+            <a href="{{ item.url }}" style="text-decoration:none;">
+              <img src="{{ item.image_url }}" alt="{{ item.title }}" width="556" style="display:block; width:100%; max-width:556px; height:auto; margin:10px 0 0 0; border:0; outline:none;">
+            </a>
+            {% endif %}
+            <p style="margin:6px 0 0 0; font-family:Georgia,'Times New Roman',serif; font-size:15px; line-height:1.6; color:#2a2a3a;">
+              {{ item.summary }}
+            </p>
+          </td>
+        </tr>
+        {% endfor %}
+        {% endfor %}
+
+        <!-- Closing -->
+        <tr>
+          <td style="padding:28px 32px 8px 32px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr><td style="height:1px; background-color:#c9c9c0; font-size:0; line-height:0;">&nbsp;</td></tr>
+            </table>
+            <p style="margin:18px 0 0 0; font-family:Georgia,'Times New Roman',serif; font-size:16px; font-style:italic; line-height:1.6; color:#2a2a3a;">
+              {{ closing }}
+            </p>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="padding:22px 32px 30px 32px;">
+            <p style="margin:0; font-family:'Courier New',Courier,monospace; font-size:11px; line-height:1.6; color:#6a6a80;">
+              Summaries generated by a local AI model &mdash; they may contain errors.
+              Always verify at the linked sources. No content is reproduced; every
+              item links to its original publisher.
+            </p>
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,8 @@
+ollama
+ddgs
+requests
+beautifulsoup4
+trafilatura
+feedparser
+jinja2
+pyyaml
